@@ -834,7 +834,7 @@
 
   <div class="header-informe">
     <h1>Informe Jornada 12</h1>
-    <div class="resultado-principal">Club Poild. Parla Escuela - Fair Play &#039;A&#039; - EFMO Boadilla &#039;A&#039;</div>
+    <div class="resultado-principal">Club Poild. Parla Escuela - Fair Play &#039;A&#039; 4-0 EFMO Boadilla &#039;A&#039;</div>
   </div>
 
   <!-- Alineación Probable -->
@@ -950,6 +950,866 @@
       renderFormationProbable('5-3-2'); 
     </script>
   </div>
+  <!-- Alineación Confirmada -->
+  <div class="seccion" id="seccion-confirmada">
+    <h3>
+      <span>Alineación Confirmada</span>
+      <span id="stats-sync-hint" class="stats-sync-hint"></span>
+    </h3>
+
+    <div class="container-responsive">
+      <div class="header-responsive">
+        <div class="team-name-responsive">EFMO Boadilla &#039;A&#039;</div>
+        <div class="formation-responsive">5-3-2</div>
+      </div>
+
+      <div class="content-responsive">
+        <div class="field-container-responsive">
+          <div class="field-responsive">
+            <div class="grass-pattern-responsive"></div>
+
+            <div class="players-formation-responsive" id="formation-container-confirmada">
+              <!-- La formación se genera automáticamente -->
+            </div>
+          </div>
+        </div>
+
+        <div class="bench-responsive">
+          <div class="bench-title-responsive">Banquillo</div>
+          <div id="bench-container">
+            <!-- El banquillo se genera automáticamente -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popup emergente de estadísticas individuales del jugador (sincronizado con StatsJx) -->
+    <div id="player-stats-overlay" class="player-stats-overlay" role="dialog" aria-modal="true" aria-labelledby="player-stats-modal-name">
+      <div id="player-stats-modal-card" class="player-stats-modal-card">
+        <div class="player-stats-modal-header">
+          <div class="player-stats-modal-title-group">
+            <div id="player-stats-modal-subtitle" class="player-stats-modal-subtitle">Estadísticas del partido</div>
+            <div id="player-stats-modal-name" class="player-stats-modal-name"></div>
+            <span id="player-stats-modal-pos" class="player-stats-modal-pos"></span>
+          </div>
+          <div class="player-stats-modal-actions">
+            <div id="player-stats-modal-rating" class="player-stats-modal-rating"></div>
+            <button type="button" id="player-stats-modal-close" class="player-stats-modal-close" aria-label="Cerrar estadísticas" title="Cerrar">✕</button>
+          </div>
+        </div>
+        <div id="player-stats-modal-body" class="player-stats-modal-body"></div>
+      </div>
+    </div>
+
+    <script>
+      // Datos de los jugadores organizados por posición - ALINEACIÓN CONFIRMADA
+      const playersConfirmada = {
+        "portero": [
+                {
+                        "number": "1",
+                        "name": "Álvaro E.",
+                        "rating": "6,5",
+                        "goals": 0,
+                        "assists": 0,
+                        "cards": null,
+                        "isSubOut": true
+                }
+        ],
+        "defensas": [
+                {
+                        "number": "4",
+                        "name": "Víctor",
+                        "rating": "6,3",
+                        "goals": 0,
+                        "assists": 0,
+                        "cards": null,
+                        "isSubOut": true
+                },
+                {
+                        "number": "12",
+                        "name": "Rafa",
+                        "rating": "6,2",
+                        "goals": 0,
+                        "assists": 0,
+                        "cards": null,
+                        "isSubOut": false
+                },
+                {
+                        "number": "24",
+                        "name": "Matteo A.",
+                        "rating": "6,2",
+                        "goals": 0,
+                        "assists": 0,
+                        "cards": null,
+                        "isSubOut": false
+                },
+                {
+                        "number": "6",
+                        "name": "Pablo",
+                        "rating": "6,5",
+                        "goals": 0,
+                        "assists": 0,
+                        "cards": null,
+                        "isSubOut": true
+                },
+                {
+                        "number": "2",
+                        "name": "Nico",
+                        "rating": "6,5",
+                        "goals": 0,
+                        "assists": 0,
+                        "cards": null,
+                        "isSubOut": true
+                }
+        ],
+        "mediocentros": [
+                {
+                        "number": "16",
+                        "name": "Oliver",
+                        "rating": "6,5",
+                        "goals": 0,
+                        "assists": 0,
+                        "cards": null,
+                        "isSubOut": true
+                },
+                {
+                        "number": "25",
+                        "name": "Diego Fdez.",
+                        "rating": "6,3",
+                        "goals": 0,
+                        "assists": 0,
+                        "cards": null,
+                        "isSubOut": true
+                },
+                {
+                        "number": "14",
+                        "name": "M. Arjonilla",
+                        "rating": "6,7",
+                        "goals": 0,
+                        "assists": 0,
+                        "cards": null,
+                        "isSubOut": true
+                }
+        ],
+        "delanteros": [
+                {
+                        "number": "20",
+                        "name": "Edu",
+                        "rating": "6,3",
+                        "goals": 0,
+                        "assists": 0,
+                        "cards": null,
+                        "isSubOut": true
+                },
+                {
+                        "number": "19",
+                        "name": "Sergio",
+                        "rating": "6,2",
+                        "goals": 0,
+                        "assists": 0,
+                        "cards": null,
+                        "isSubOut": true
+                }
+        ]
+};
+
+      // Datos del banquillo
+      const benchPlayers = [
+        {
+                "number": "13",
+                "name": "Óscar",
+                "rating": "7,3",
+                "goals": 0,
+                "assists": 0,
+                "cards": null
+        },
+        {
+                "number": "23",
+                "name": "Adri",
+                "rating": "6,6",
+                "goals": 0,
+                "assists": 0,
+                "cards": null
+        },
+        {
+                "number": "10",
+                "name": "Luca",
+                "rating": "6,2",
+                "goals": 0,
+                "assists": 0,
+                "cards": null
+        },
+        {
+                "number": "8",
+                "name": "Beltrán Glez.",
+                "rating": "6,8",
+                "goals": 0,
+                "assists": 0,
+                "cards": null
+        },
+        {
+                "number": "7",
+                "name": "Fran",
+                "rating": "6,9",
+                "goals": 0,
+                "assists": 0,
+                "cards": null
+        },
+        {
+                "number": "11",
+                "name": "Erik",
+                "rating": "6,9",
+                "goals": 0,
+                "assists": 0,
+                "cards": null
+        },
+        {
+                "number": "9",
+                "name": "Beltrán Ga.",
+                "rating": "6,0",
+                "goals": 0,
+                "assists": 0,
+                "cards": null
+        }
+];
+
+      // Configuraciones de formaciones
+      const formationsConfirmada = {
+        '5-3-2': [
+          playersConfirmada.delanteros,
+          playersConfirmada.mediocentros,
+          playersConfirmada.defensas,
+          playersConfirmada.portero
+        ]
+      };
+
+      // Función para aplicar el color correcto según la puntuación
+      function applyRatingColor(element, rating) {
+        if (rating === '-' || !rating) {
+          element.classList.add('score-gray');
+          return;
+        }
+
+        const numericRating = parseFloat(String(rating).replace(',', '.'));
+        if (isNaN(numericRating)) {
+          element.classList.add('score-gray');
+          return;
+        }
+
+        if (numericRating >= 9.0) {
+          element.classList.add('score-darkblue');
+        } else if (numericRating >= 8.0) {
+          element.classList.add('score-blue');
+        } else if (numericRating >= 7.0) {
+          element.classList.add('score-green');
+        } else if (numericRating >= 6.0) {
+          element.classList.add('score-yellow');
+        } else if (numericRating >= 3.0) {
+          element.classList.add('score-red');
+        } else {
+          element.classList.add('score-gray');
+        }
+      }
+
+      // Función para crear HTML de estadísticas
+      function createStatsHTML(goals, assists, cards, isSubOut) {
+        let statsHTML = '';
+        let cardsHTML = '';
+        
+        // HTML para goles y asistencias (a la derecha)
+        if (goals > 0 || assists > 0) {
+          const goalsHTML = goals > 0 ? 
+            `<div class="player-goals-row-responsive">${'⚽'.repeat(goals)}</div>` : '';
+          
+          const assistsHTML = assists > 0 ? 
+            `<div class="player-assists-row-responsive">${'🅰️'.repeat(assists)}</div>` : '';
+          
+          statsHTML = `
+            <div class="player-stats-side-responsive">
+              ${goalsHTML}
+              ${assistsHTML}
+            </div>
+          `;
+        }
+        
+        // HTML para tarjetas y sustituido (a la izquierda)
+        if (cards || isSubOut) {
+          const cardRowHTML = cards
+            ? `<div class="player-cards-row-responsive">${cards}</div>`
+            : `<div class="player-cards-row-responsive player-cards-placeholder-responsive" aria-hidden="true">&nbsp;</div>`;
+          const subRowHTML = isSubOut
+            ? `<div class="player-sub-row-responsive">🔄</div>`
+            : '';
+
+          cardsHTML = `
+            <div class="player-cards-side-responsive">
+              ${cardRowHTML}
+              ${subRowHTML}
+            </div>
+          `;
+        }
+        
+        return statsHTML + cardsHTML;
+      }
+
+      // Función para renderizar una formación
+      function renderFormationConfirmada(formationKey) {
+        const formationContainer = document.getElementById('formation-container-confirmada');
+        formationContainer.innerHTML = '';
+
+        const formation = formationsConfirmada[formationKey] || formationsConfirmada['5-3-2'];
+
+        formation.forEach(rowPlayers => {
+          const row = document.createElement('div');
+          row.className = 'player-row-responsive';
+
+          rowPlayers.forEach(player => {
+            const playerElement = document.createElement('div');
+            playerElement.className = 'player-responsive';
+            playerElement.setAttribute('data-player-name', player.name || '');
+
+            const statsHTML = createStatsHTML(player.goals || 0, player.assists || 0, player.cards, Boolean(player.isSubOut));
+
+            playerElement.innerHTML = `
+              <div class="player-with-stats-responsive">
+                <div class="player-main-info-responsive">
+                  <div class="player-circle-responsive">${player.number}</div>
+                  <div class="player-rating-responsive">${player.rating || '-'}</div>
+                  <div class="player-name-responsive">${player.name}</div>
+                </div>
+                ${statsHTML}
+              </div>
+            `;
+
+            row.appendChild(playerElement);
+          });
+
+          formationContainer.appendChild(row);
+        });
+
+        // Aplicar colores a los ratings
+        document.querySelectorAll('.player-rating-responsive').forEach(ratingElement => {
+          const rating = ratingElement.textContent;
+          applyRatingColor(ratingElement, rating);
+        });
+
+        const formationDisplay = document.querySelector('.formation-responsive');
+        if (formationDisplay) {
+          formationDisplay.textContent = formationKey;
+        }
+      }
+
+      // Función para renderizar el banquillo
+      function renderBench() {
+        const benchContainer = document.getElementById('bench-container');
+        if (!benchContainer) return;
+        benchContainer.innerHTML = '';
+
+        benchPlayers.forEach(player => {
+          const benchPlayerElement = document.createElement('div');
+          benchPlayerElement.className = 'bench-player-responsive';
+          benchPlayerElement.setAttribute('data-player-name', player.name || '');
+
+          let statsHTML = '';
+          if ((player.goals && player.goals > 0) || (player.assists && player.assists > 0) || player.cards) {
+            const goalsText = (player.goals && player.goals > 0) ? '⚽'.repeat(player.goals) : '';
+            const assistsText = (player.assists && player.assists > 0) ? '🅰️'.repeat(player.assists) : '';
+            const cardsText = player.cards ? player.cards : '';
+            
+            statsHTML = `
+              <div class="bench-player-stats-responsive">
+                ${cardsText}${goalsText}${assistsText}
+              </div>
+            `;
+          }
+
+          benchPlayerElement.innerHTML = `
+            <div class="bench-player-info-responsive">
+              <div class="bench-player-number-responsive">${player.number}</div>
+              <div class="bench-player-name-responsive">${player.name}</div>
+            </div>
+            ${statsHTML}
+            <div class="bench-player-rating-responsive">${player.rating || '-'}</div>
+          `;
+
+          benchContainer.appendChild(benchPlayerElement);
+        });
+
+        // Aplicar colores a los ratings del banquillo
+        document.querySelectorAll('.bench-player-rating-responsive').forEach(ratingElement => {
+          const rating = ratingElement.textContent;
+          applyRatingColor(ratingElement, rating);
+        });
+      }
+
+      // === CONEXIÓN AUTOMÁTICA CON StatsJx ===
+      const jornadaStatsNum = "12";
+      let syncedPlayerStatsMap = null;
+
+      function normalizeStatsPlayerName(name) {
+        if (!name) return '';
+        return String(name)
+          .replace(/^#\d+\s*/, '')
+          .toLowerCase()
+          .trim()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function compactStatsName(name) {
+        return normalizeStatsPlayerName(name)
+          .replace(/\./g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function findStatsForPlayer(playerName) {
+        if (!syncedPlayerStatsMap || !playerName) return null;
+        const norm = normalizeStatsPlayerName(playerName);
+        if (!norm) return null;
+
+        if (syncedPlayerStatsMap.byNorm[norm]) {
+          return syncedPlayerStatsMap.byNorm[norm];
+        }
+
+        const compact = compactStatsName(playerName);
+        if (compact && syncedPlayerStatsMap.byCompact[compact]) {
+          return syncedPlayerStatsMap.byCompact[compact];
+        }
+
+        if (compact && compact.length >= 3) {
+          const matches = syncedPlayerStatsMap.list.filter(item => {
+            const c = item.compact;
+            return c.startsWith(compact + ' ') || compact.startsWith(c + ' ');
+          });
+          if (matches.length === 1) {
+            return matches[0];
+          }
+        }
+
+        return null;
+      }
+
+      function openPlayerStatsModal(statsData) {
+        const overlay = document.getElementById('player-stats-overlay');
+        const subtitleEl = document.getElementById('player-stats-modal-subtitle');
+        const nameEl = document.getElementById('player-stats-modal-name');
+        const posEl = document.getElementById('player-stats-modal-pos');
+        const ratingEl = document.getElementById('player-stats-modal-rating');
+        const bodyEl = document.getElementById('player-stats-modal-body');
+        if (!overlay || !nameEl || !bodyEl) return;
+
+        if (subtitleEl) {
+          subtitleEl.textContent = 'Stats J' + jornadaStatsNum + (statsData.matchTitle ? ' · ' + statsData.matchTitle : '');
+        }
+        nameEl.textContent = statsData.name;
+        if (posEl) {
+          posEl.textContent = statsData.pos || '';
+          posEl.style.display = statsData.pos ? 'block' : 'none';
+        }
+        if (ratingEl) {
+          ratingEl.textContent = statsData.rating || '';
+          ratingEl.style.display = statsData.rating ? 'block' : 'none';
+        }
+
+        bodyEl.innerHTML = '';
+        statsData.rows.forEach(row => {
+          const rowDiv = document.createElement('div');
+          rowDiv.className = 'player-stats-modal-row';
+
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'player-stats-modal-label';
+          labelSpan.textContent = row.label;
+
+          const valSpan = document.createElement('span');
+          valSpan.className = 'player-stats-modal-value';
+          valSpan.textContent = row.value;
+
+          rowDiv.appendChild(labelSpan);
+          rowDiv.appendChild(valSpan);
+          bodyEl.appendChild(rowDiv);
+        });
+
+        overlay.classList.add('open');
+        bodyEl.scrollTop = 0;
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(function () {
+            bodyEl.scrollTop = 0;
+          });
+        }
+      }
+
+      function closePlayerStatsModal() {
+        const bodyEl = document.getElementById('player-stats-modal-body');
+        if (bodyEl) bodyEl.scrollTop = 0;
+        const overlay = document.getElementById('player-stats-overlay');
+        if (overlay) overlay.classList.remove('open');
+      }
+
+      function activateStatsClicks() {
+        if (!syncedPlayerStatsMap) return;
+
+        document.querySelectorAll('#formation-container-confirmada .player-responsive, #bench-container .bench-player-responsive').forEach(el => {
+          const pName = el.getAttribute('data-player-name') || '';
+          const matched = findStatsForPlayer(pName);
+          if (matched) {
+            el.classList.add('has-player-stats');
+            el.setAttribute('title', 'Clic para ver estadísticas de ' + matched.name + ' (J' + jornadaStatsNum + ')');
+            el.onclick = function () {
+              openPlayerStatsModal(matched);
+            };
+          }
+        });
+
+        const hint = document.getElementById('stats-sync-hint');
+        if (hint) {
+          hint.textContent = '📊 Stats J' + jornadaStatsNum + ' conectadas (clic en un jugador)';
+          hint.classList.add('visible');
+        }
+      }
+
+      async function tryLoadJornadaStats() {
+        if (!jornadaStatsNum) return;
+        const cleanJ = jornadaStatsNum.replace(/[^0-9a-zA-Z_-]/g, '');
+        if (!cleanJ) return;
+
+        const candidates = [
+          'StatsJ' + cleanJ + '.html',
+          'StatsJ' + cleanJ,
+          'statsJ' + cleanJ + '.html',
+          'statsj' + cleanJ + '.html'
+        ];
+
+        for (const url of candidates) {
+          try {
+            const res = await fetch(url, { cache: 'no-cache' });
+            if (!res.ok) continue;
+            const htmlText = await res.text();
+            if (!htmlText || !htmlText.includes('player-card')) continue;
+
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlText, 'text/html');
+            const cards = doc.querySelectorAll('.player-card');
+            if (!cards || cards.length === 0) continue;
+
+            const matchTitleEl = doc.querySelector('.match-header h1');
+            const matchTitle = matchTitleEl ? matchTitleEl.textContent.trim() : '';
+
+            const byNorm = {};
+            const byCompact = {};
+            const list = [];
+
+            cards.forEach(card => {
+              const nameEl = card.querySelector('.player-name');
+              const posEl = card.querySelector('.player-pos');
+              const ratingEl = card.querySelector('.rating-badge');
+              const statsContainer = card.querySelector('.stats-container');
+              if (!nameEl || !statsContainer) return;
+
+              const name = nameEl.textContent.trim();
+              if (!name) return;
+
+              const rows = [];
+              statsContainer.querySelectorAll('.stat-row').forEach(r => {
+                const l = r.querySelector('.stat-label');
+                const v = r.querySelector('.stat-value');
+                if (l || v) {
+                  rows.push({
+                    label: l ? l.textContent.trim() : '',
+                    value: v ? v.textContent.trim() : ''
+                  });
+                }
+              });
+
+              if (rows.length === 0) return;
+
+              const entry = {
+                name,
+                norm: normalizeStatsPlayerName(name),
+                compact: compactStatsName(name),
+                pos: posEl ? posEl.textContent.trim() : '',
+                rating: ratingEl ? ratingEl.textContent.trim() : '',
+                matchTitle,
+                rows
+              };
+
+              byNorm[entry.norm] = entry;
+              byCompact[entry.compact] = entry;
+              list.push(entry);
+            });
+
+            if (list.length > 0) {
+              syncedPlayerStatsMap = { byNorm, byCompact, list };
+              activateStatsClicks();
+              break;
+            }
+          } catch (err) {
+            // Silencioso si el archivo StatsJx no existe o no es accesible
+          }
+        }
+      }
+
+      (function setupStatsModalListeners() {
+        const overlay = document.getElementById('player-stats-overlay');
+        const card = document.getElementById('player-stats-modal-card');
+        const closeBtn = document.getElementById('player-stats-modal-close');
+        if (closeBtn) closeBtn.addEventListener('click', closePlayerStatsModal);
+        if (overlay) {
+          overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) closePlayerStatsModal();
+          });
+        }
+        if (card) {
+          card.addEventListener('click', function (e) {
+            e.stopPropagation();
+          });
+        }
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closePlayerStatsModal();
+        });
+      })();
+
+      renderFormationConfirmada('5-3-2');
+      renderBench();
+      tryLoadJornadaStats();
+    </script>
+  </div>
+
+  <!-- Goles: Sin goles a favor registrados o sección omitida -->
+
+  <!-- Cambios -->
+  <div class="seccion">
+    <h3>Cambios Realizados</h3>
+    <div class="cambios-lista">
+      <div class="cambio">
+        <span class="minuto">25'</span>
+        <div class="jugadores-cambio">
+          <span>Víctor</span>
+          <span class="flecha">→</span>
+          <span>Adri</span>
+        </div>
+      </div>
+      <div class="cambio">
+        <span class="minuto">25'</span>
+        <div class="jugadores-cambio">
+          <span>M. Arjonilla</span>
+          <span class="flecha">→</span>
+          <span>Luca</span>
+        </div>
+      </div>
+      <div class="cambio">
+        <span class="minuto">25'</span>
+        <div class="jugadores-cambio">
+          <span>Oliver</span>
+          <span class="flecha">→</span>
+          <span>Beltrán Glez.</span>
+        </div>
+      </div>
+      <div class="cambio">
+        <span class="minuto">25'</span>
+        <div class="jugadores-cambio">
+          <span>Diego Fdez.</span>
+          <span class="flecha">→</span>
+          <span>Fran</span>
+        </div>
+      </div>
+      <div class="cambio">
+        <span class="minuto">25'</span>
+        <div class="jugadores-cambio">
+          <span>Edu</span>
+          <span class="flecha">→</span>
+          <span>Beltrán Ga.</span>
+        </div>
+      </div>
+      <div class="cambio">
+        <span class="minuto">25'</span>
+        <div class="jugadores-cambio">
+          <span>Sergio</span>
+          <span class="flecha">→</span>
+          <span>Erik</span>
+        </div>
+      </div>
+      <div class="cambio">
+        <span class="minuto">35'</span>
+        <div class="jugadores-cambio">
+          <span>Álvaro E.</span>
+          <span class="flecha">→</span>
+          <span>Óscar</span>
+        </div>
+      </div>
+      <div class="cambio">
+        <span class="minuto">35'</span>
+        <div class="jugadores-cambio">
+          <span>Pablo</span>
+          <span class="flecha">→</span>
+          <span>Víctor</span>
+        </div>
+      </div>
+      <div class="cambio">
+        <span class="minuto">57'</span>
+        <div class="jugadores-cambio">
+          <span>Víctor</span>
+          <span class="flecha">→</span>
+          <span>Oliver</span>
+        </div>
+      </div>
+      <div class="cambio">
+        <span class="minuto">57'</span>
+        <div class="jugadores-cambio">
+          <span>Luca</span>
+          <span class="flecha">→</span>
+          <span>M. Arjonilla</span>
+        </div>
+      </div>
+      <div class="cambio">
+        <span class="minuto">57'</span>
+        <div class="jugadores-cambio">
+          <span>Beltrán Ga.</span>
+          <span class="flecha">→</span>
+          <span>Sergio</span>
+        </div>
+      </div>
+      <div class="cambio">
+        <span class="minuto">61'</span>
+        <div class="jugadores-cambio">
+          <span>Beltrán Glez.</span>
+          <span class="flecha">→</span>
+          <span>Diego Fdez.</span>
+        </div>
+      </div>
+      <div class="cambio">
+        <span class="minuto">61'</span>
+        <div class="jugadores-cambio">
+          <span>Fran</span>
+          <span class="flecha">→</span>
+          <span>Edu</span>
+        </div>
+      </div>
+      <div class="cambio">
+        <span class="minuto">68'</span>
+        <div class="jugadores-cambio">
+          <span>Nico</span>
+          <span class="flecha">→</span>
+          <span>Beltrán Ga.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Once Final -->
+  <div class="seccion">
+    <h3>Once Final</h3>
+    <div class="formacion-titulo">5-3-2</div>
+
+    <div class="field-container-responsive">
+      <div class="field-responsive">
+        <div class="grass-pattern-responsive"></div>
+
+        <div class="players-formation-responsive" id="formation-container-final">
+          <!-- La formación se genera automáticamente -->
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Datos de los jugadores organizados por posición - ONCE FINAL
+      const playersFinal = {
+        "portero": [
+                {
+                        "number": "13",
+                        "name": "Óscar"
+                }
+        ],
+        "defensas": [
+                {
+                        "number": "16",
+                        "name": "Oliver"
+                },
+                {
+                        "number": "12",
+                        "name": "Rafa"
+                },
+                {
+                        "number": "24",
+                        "name": "Matteo A."
+                },
+                {
+                        "number": "23",
+                        "name": "Adri"
+                },
+                {
+                        "number": "11",
+                        "name": "Erik"
+                }
+        ],
+        "mediocentros": [
+                {
+                        "number": "25",
+                        "name": "Diego Fdez."
+                },
+                {
+                        "number": "20",
+                        "name": "Edu"
+                },
+                {
+                        "number": "14",
+                        "name": "M. Arjonilla"
+                }
+        ],
+        "delanteros": [
+                {
+                        "number": "19",
+                        "name": "Sergio"
+                },
+                {
+                        "number": "9",
+                        "name": "Beltrán Ga."
+                }
+        ]
+};
+
+      // Configuraciones de formaciones
+      const formationsFinal = {
+        '5-3-2': [
+          playersFinal.delanteros,
+          playersFinal.mediocentros,
+          playersFinal.defensas,
+          playersFinal.portero
+        ]
+      };
+
+      // Función para renderizar una formación
+      function renderFormationFinal(formationKey) {
+        const formationContainer = document.getElementById('formation-container-final');
+        formationContainer.innerHTML = '';
+
+        const formation = formationsFinal[formationKey] || formationsFinal['5-3-2'];
+
+        formation.forEach(rowPlayers => {
+          if (!rowPlayers || rowPlayers.length === 0) return;
+          const row = document.createElement('div');
+          row.className = 'player-row-responsive';
+
+          rowPlayers.forEach(player => {
+            const playerElement = document.createElement('div');
+            playerElement.className = 'player-responsive';
+
+            playerElement.innerHTML = `
+              <div class="player-circle-responsive">${player.number}</div>
+              <div class="player-name-responsive">${player.name}</div>
+            `;
+
+            row.appendChild(playerElement);
+          });
+
+          formationContainer.appendChild(row);
+        });
+      }
+
+      // Renderizar formación para once final
+      renderFormationFinal('5-3-2'); 
+    </script>
+  </div>
+
 </div>
 
 </body>
